@@ -1,0 +1,64 @@
+[
+  {
+    "id": "1abb69dc-a0c3-4bf2-a786-c9d2a945a024",
+    "code": "SUMMER2026",
+    "name": "Summer Fashion Campaign",
+    "niches": [
+      "Fashion",
+      "Lifestyle"
+    ],
+    "created_at": "2026-04-16T17:23:26.338521",
+    "decisions": {
+      "shortlisted": [
+        1,
+        9,
+        29
+      ],
+      "backup": [
+        4,
+        17,
+        23
+      ],
+      "rejected": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "b36ffa8f-f10a-45e7-843b-5a2d0e2d8fe3",
+    "code": "SUM123",
+    "name": "Summers",
+    "niches": [
+      "Gaming",
+      "Tech"
+    ],
+    "created_at": "2026-04-16T18:15:08.334430",
+    "decisions": {
+      "shortlisted": [],
+      "backup": [],
+      "rejected": []
+    }
+  },
+  {
+    "id": "111f1eae-ac81-4835-9739-5f5dd43d6a9b",
+    "code": "SUM7856",
+    "name": "Summers fest",
+    "niches": [
+      "Fashion",
+      "Lifestyle"
+    ],
+    "created_at": "2026-04-16T18:18:35.354264",
+    "decisions": {
+      "shortlisted": [
+        1
+      ],
+      "backup": [
+        3
+      ],
+      "rejected": [
+        4,
+        21
+      ]
+    }
+  }
+]

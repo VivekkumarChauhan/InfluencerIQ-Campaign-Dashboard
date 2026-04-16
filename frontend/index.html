@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-Powered Influencer Campaign Dashboard — Smart creator discovery, filtering, and campaign management.">
+    <title>InfluencerIQ — Campaign Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <aside id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#g1)" />
+                            <path d="M2 17L12 22L22 17" stroke="url(#g2)" stroke-width="2" stroke-linecap="round" />
+                            <path d="M2 12L12 17L22 12" stroke="url(#g2)" stroke-width="2" stroke-linecap="round" />
+                            <defs>
+                                <linearGradient id="g1" x1="2" y1="2" x2="22" y2="12">
+                                    <stop stop-color="#6C5CE7" />
+                                    <stop offset="1" stop-color="#A29BFE" />
+                                </linearGradient>
+                                <linearGradient id="g2" x1="2" y1="12" x2="22" y2="22">
+                                    <stop stop-color="#6C5CE7" />
+                                    <stop offset="1" stop-color="#A29BFE" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="logo-text">InfluencerIQ</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="campaigns" id="nav-campaigns">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7" rx="1" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                    <span>Campaigns</span>
+                </button>
+                <button class="nav-item" data-view="creators" id="nav-creators">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                        <circle cx="9" cy="7" r="4" />
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                    </svg>
+                    <span>Creators</span>
+                </button>
+                <button class="nav-item" data-view="ai" id="nav-ai">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.57-3.25 3.92L12 22" />
+                        <path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.57 3.25 3.92" />
+                        <path d="M4.5 12.5L12 10l7.5 2.5" />
+                        <path d="M4.5 16.5L12 14l7.5 2.5" />
+                    </svg>
+                    <span>AI Insights</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-campaigns" id="sidebar-campaign-list">
+                <div class="sidebar-section-title">YOUR CAMPAIGNS</div>
+                <div id="campaign-list-container"></div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="ai-status" id="ai-status-indicator">
+                    <div class="status-dot"></div>
+                    <span>AI Engine</span>
+                </div>
+            </div>
+        </aside>
+
+        <main id="main-content" class="main-content">
+            <div id="view-campaigns" class="view active">
+                <div class="view-header">
+                    <div>
+                        <h1>Campaigns</h1>
+                        <p class="view-subtitle">Manage your influencer campaigns</p>
+                    </div>
+                    <button class="btn btn-primary" id="btn-create-campaign">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="12" y1="5" x2="12" y2="19" />
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                        </svg>
+                        New Campaign
+                    </button>
+                </div>
+
+                <div class="campaigns-grid" id="campaigns-grid"></div>
+
+                <div class="empty-state" id="campaigns-empty" style="display:none;">
+                    <div class="empty-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <line x1="12" y1="8" x2="12" y2="16" />
+                            <line x1="8" y1="12" x2="16" y2="12" />
+                        </svg>
+                    </div>
+                    <h3>No campaigns yet</h3>
+                    <p>Create your first campaign to start discovering creators</p>
+                    <button class="btn btn-primary" id="btn-create-campaign-empty">
+                        Create Campaign
+                    </button>
+                </div>
+            </div>
+
+            <div id="view-creators" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1 id="creators-view-title">Creators</h1>
+                        <p class="view-subtitle" id="creators-view-subtitle">Browse and filter creator profiles</p>
+                    </div>
+                    <div class="view-header-actions">
+                        <div class="search-wrapper" id="search-wrapper">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="search-input" placeholder="Search creators..." autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-bar" id="filter-bar">
+                    <div class="filter-section">
+                        <label class="filter-label">Niches</label>
+                        <div class="filter-chips" id="niche-chips"></div>
+                    </div>
+                    <div class="filter-section">
+                        <label class="filter-label">Platform</label>
+                        <div class="filter-chips" id="platform-chips"></div>
+                    </div>
+                    <div class="filter-section filter-section-inline">
+                        <label class="filter-label">Sort by</label>
+                        <select id="sort-select" class="filter-select">
+                            <option value="">Default</option>
+                            <option value="followers">Followers</option>
+                            <option value="engagement_rate">Engagement</option>
+                            <option value="avg_views">Avg Views</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" id="btn-clear-filters">Clear Filters</button>
+                </div>
+
+                <div class="decision-summary" id="decision-summary" style="display:none;">
+                    <div class="decision-stat stat-shortlisted">
+                        <span class="decision-count" id="count-shortlisted">0</span>
+                        <span class="decision-label">Shortlisted</span>
+                    </div>
+                    <div class="decision-stat stat-backup">
+                        <span class="decision-count" id="count-backup">0</span>
+                        <span class="decision-label">Backup</span>
+                    </div>
+                    <div class="decision-stat stat-rejected">
+                        <span class="decision-count" id="count-rejected">0</span>
+                        <span class="decision-label">Rejected</span>
+                    </div>
+                </div>
+
+                <div class="creators-grid" id="creators-grid"></div>
+
+                <div class="loading-state" id="creators-loading" style="display:none;">
+                    <div class="skeleton-grid">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="view-ai" class="view">
+                <div class="view-header">
+                    <div>
+                        <h1>AI Insights</h1>
+                        <p class="view-subtitle">Smart recommendations powered by GPT-4o-mini</p>
+                    </div>
+                </div>
+
+                <div class="ai-panels">
+                    <div class="ai-panel" id="ai-recommend-panel">
+                        <div class="ai-panel-header">
+                            <div class="ai-panel-icon recommend-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <polygon
+                                        points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>Smart Recommendations</h2>
+                                <p>AI-powered creator matching for your campaign</p>
+                            </div>
+                        </div>
+                        <div class="ai-panel-body">
+                            <div class="ai-campaign-select">
+                                <label>Select Campaign</label>
+                                <select id="ai-campaign-select" class="filter-select">
+                                    <option value="">Choose a campaign...</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary btn-ai" id="btn-get-recommendations" disabled>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 2a4 4 0 0 1 4 4c0 1.95-1.4 3.57-3.25 3.92L12 22" />
+                                    <path d="M12 2a4 4 0 0 0-4 4c0 1.95 1.4 3.57 3.25 3.92" />
+                                </svg>
+                                Get AI Recommendations
+                            </button>
+                            <div id="ai-recommendations-result" class="ai-result"></div>
+                        </div>
+                    </div>
+
+                    <div class="ai-panel" id="ai-quality-panel">
+                        <div class="ai-panel-header">
+                            <div class="ai-panel-icon quality-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                    <line x1="12" y1="9" x2="12" y2="13" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h2>Data Quality Check</h2>
+                                <p>Detect missing data and inconsistencies</p>
+                            </div>
+                        </div>
+                        <div class="ai-panel-body">
+                            <button class="btn btn-secondary btn-ai" id="btn-detect-issues">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="11" cy="11" r="8" />
+                                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                                </svg>
+                                Scan for Issues
+                            </button>
+                            <div id="ai-quality-result" class="ai-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal" id="campaign-modal">
+            <div class="modal-header">
+                <h2>Create Campaign</h2>
+                <button class="modal-close" id="modal-close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18" />
+                        <line x1="6" y1="6" x2="18" y2="18" />
+                    </svg>
+                </button>
+            </div>
+            <form id="campaign-form" class="modal-body">
+                <div class="form-group">
+                    <label for="campaign-code">Campaign Code *</label>
+                    <input type="text" id="campaign-code" placeholder="e.g. SUMMER2026" required>
+                </div>
+                <div class="form-group">
+                    <label for="campaign-name">Campaign Name *</label>
+                    <input type="text" id="campaign-name" placeholder="e.g. Summer Fashion Drop" required>
+                </div>
+                <div class="form-group">
+                    <label>Target Niches *</label>
+                    <div class="niche-selector" id="niche-selector"></div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-ghost" id="modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Campaign</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/campaigns.js"></script>
+    <script src="/js/creators.js"></script>
+    <script src="/js/decisions.js"></script>
+    <script src="/js/ai.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
